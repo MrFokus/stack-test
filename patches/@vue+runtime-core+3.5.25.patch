@@ -1,0 +1,39 @@
+diff --git a/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js b/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js
+index cb3739c..93dda46 100644
+--- a/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js
++++ b/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js
+@@ -7599,7 +7599,7 @@ function guardReactiveProps(props) {
+ }
+ function cloneVNode(vnode, extraProps, mergeRef = false, cloneTransition = false) {
+   const { props, ref, patchFlag, children, transition } = vnode;
+-  const mergedProps = extraProps ? mergeProps(props || {}, extraProps) : props;
++  const mergedProps = extraProps ? mergeProps(extraProps, props || {}) : props;
+   const cloned = {
+     __v_isVNode: true,
+     __v_skip: true,
+diff --git a/node_modules/@vue/runtime-core/dist/runtime-core.cjs.prod.js b/node_modules/@vue/runtime-core/dist/runtime-core.cjs.prod.js
+index 453cd60..502030b 100644
+--- a/node_modules/@vue/runtime-core/dist/runtime-core.cjs.prod.js
++++ b/node_modules/@vue/runtime-core/dist/runtime-core.cjs.prod.js
+@@ -6070,7 +6070,7 @@ function guardReactiveProps(props) {
+ }
+ function cloneVNode(vnode, extraProps, mergeRef = false, cloneTransition = false) {
+   const { props, ref, patchFlag, children, transition } = vnode;
+-  const mergedProps = extraProps ? mergeProps(props || {}, extraProps) : props;
++  const mergedProps = extraProps ? mergeProps(extraProps, props || {}) : props;
+   const cloned = {
+     __v_isVNode: true,
+     __v_skip: true,
+diff --git a/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js b/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+index 3518f53..ede054f 100644
+--- a/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
++++ b/node_modules/@vue/runtime-core/dist/runtime-core.esm-bundler.js
+@@ -7659,7 +7659,7 @@ function guardReactiveProps(props) {
+ }
+ function cloneVNode(vnode, extraProps, mergeRef = false, cloneTransition = false) {
+   const { props, ref, patchFlag, children, transition } = vnode;
+-  const mergedProps = extraProps ? mergeProps(props || {}, extraProps) : props;
++  const mergedProps = extraProps ? mergeProps(extraProps, props || {}) : props;
+   const cloned = {
+     __v_isVNode: true,
+     __v_skip: true,
